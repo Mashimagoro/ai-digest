@@ -933,7 +933,19 @@
       "stored": 140,
       "sync_state": "unavailable",
       "synced": 137
+    },
+    "2026-12-18": {
+      "date": "2026-12-18",
+      "deleted_local": 0,
+      "generated_at": "2026-12-19T00:30:59+08:00",
+      "last_synced_at": "2026-12-19T00:30:59+08:00",
+      "local_present": 1,
+      "remote_present": 140,
+      "remote_state": "available",
+      "stored": 141,
+      "sync_state": "unavailable",
+      "synced": 140
     }
   },
-  "updated_at": "2026-12-18T00:30:58+08:00"
+  "updated_at": "2026-12-19T00:30:59+08:00"
 }
