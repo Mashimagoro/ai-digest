@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日重要信号 · 2026-12-26</title>
+<style>
+:root{
+  --bg:#030712; --panel:rgba(8,15,30,.72); --panel-strong:rgba(9,16,31,.92);
+  --ink:#f8fbff; --muted:#a7b4c8; --soft:#d9f7ff;
+  --accent:#57e5ff; --signal:#22f2b5; --violet:#8fb2ff; --warm:#f5b84b;
+  --line:rgba(147,197,253,.22); --line-strong:rgba(103,232,249,.42);
+  --radius:18px; --shadow:0 22px 70px rgba(0,0,0,.45),0 0 44px rgba(34,211,238,.09);
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+    radial-gradient(circle at 50% 0%,rgba(34,211,238,.22),transparent 28rem),
+    radial-gradient(circle at 12% 85%,rgba(45,212,191,.22),transparent 22rem),
+    radial-gradient(circle at 88% 88%,rgba(96,165,250,.22),transparent 24rem),
+    #020611;
+  color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    linear-gradient(rgba(87,229,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(87,229,255,.04) 1px,transparent 1px);
+  background-size:38px 38px;
+  mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.65) 42%,transparent)}
+.stage{max-width:1180px;margin:28px auto 0;border:1px solid rgba(186,230,253,.22);
+  border-radius:32px;overflow:hidden;background:linear-gradient(180deg,rgba(5,10,23,.94),rgba(3,7,18,.76));
+  box-shadow:0 42px 120px rgba(0,0,0,.58),0 0 0 1px rgba(103,232,249,.08) inset}
+.site-head{position:relative;overflow:hidden;min-height:560px;padding:28px 24px 42px;text-align:center;
+  border-bottom:1px solid rgba(103,232,249,.18)}
+.site-head::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:
+    linear-gradient(180deg,rgba(34,211,238,.12),transparent 42%),
+    repeating-linear-gradient(90deg,transparent 0 28px,rgba(34,211,238,.08) 28px 29px),
+    repeating-linear-gradient(0deg,transparent 0 28px,rgba(96,165,250,.055) 28px 29px);
+  mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.85),transparent)}
+.site-head::after{content:"";position:absolute;left:50%;top:-90px;width:360px;height:570px;transform:translateX(-50%);
+  pointer-events:none;background:
+    linear-gradient(180deg,rgba(87,229,255,.02),rgba(87,229,255,.56) 45%,rgba(34,242,181,.16) 68%,transparent),
+    repeating-linear-gradient(90deg,transparent 0 18px,rgba(190,242,255,.44) 18px 20px,transparent 20px 32px);
+  filter:blur(.2px);opacity:.86;clip-path:polygon(40% 0,60% 0,100% 78%,50% 100%,0 78%)}
+.beam{position:absolute;left:50%;top:155px;width:min(760px,76vw);height:260px;transform:translateX(-50%);
+  pointer-events:none;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(87,229,255,.52),rgba(37,99,235,.16) 42%,transparent 70%);
+  filter:blur(22px);opacity:.72}
+.nav-pill{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px;
+  border:1px solid rgba(226,246,255,.22);border-radius:16px;background:rgba(12,20,35,.66);
+  box-shadow:0 8px 36px rgba(0,0,0,.35),0 0 24px rgba(34,211,238,.12) inset;backdrop-filter:blur(18px)}
+.nav-pill span,.nav-pill a{display:inline-flex;align-items:center;min-height:28px;padding:4px 12px;border-radius:10px;
+  color:#d7eaff;font-size:.74rem;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);
+  text-decoration:none;transition:color .15s,border-color .15s}
+.nav-pill a:hover{color:var(--accent);border-color:var(--line-strong)}
+.nav-pill .nav-mark{font-weight:900;color:#061018;background:linear-gradient(135deg,var(--accent),var(--signal));
+  box-shadow:0 0 18px rgba(34,242,181,.3)}
+.eyebrow{position:relative;z-index:2;margin:86px 0 6px;color:var(--accent);font-size:.78rem;
+  text-transform:uppercase;letter-spacing:.16em;font-weight:800}
+.hero-title{position:relative;z-index:2;margin:0;font-size:5.8rem;line-height:1.02;
+  letter-spacing:0;font-weight:950;color:#fff;text-shadow:0 0 28px rgba(87,229,255,.28),0 8px 32px rgba(0,0,0,.8)}
+.hero-subtitle{position:relative;z-index:2;max-width:620px;margin:24px auto 0;color:#d8ebff;font-size:.92rem;
+  text-shadow:0 0 16px rgba(87,229,255,.28)}
+.hero-panel{position:absolute;z-index:2;width:170px;padding:14px;border:1px solid rgba(186,230,253,.18);
+  border-radius:16px;background:rgba(6,13,28,.48);box-shadow:0 14px 38px rgba(0,0,0,.36),0 0 34px rgba(34,211,238,.1) inset;
+  backdrop-filter:blur(16px);text-align:left;color:var(--muted)}
+.hero-panel span{display:block;margin-bottom:14px;color:#dff7ff;font-size:.76rem}
+.hero-panel p{margin:7px 0;color:#d8e6f7;font-size:.7rem;line-height:1.45}
+.hero-panel .filt{display:block;width:100%;margin:7px 0;padding:6px 8px;border-radius:8px;
+  border:1px solid rgba(186,230,253,.16);color:#d8e6f7;font-size:.68rem;font-weight:600;
+  background:rgba(255,255,255,.035);text-align:left;cursor:pointer;font-family:inherit;
+  transition:border-color .15s,background .15s,color .15s}
+.hero-panel .filt:hover{border-color:var(--line-strong);color:#fff}
+.hero-panel .filt.active{border-color:var(--accent);color:#061018;
+  background:linear-gradient(135deg,var(--accent),var(--signal));font-weight:800}
+.hero-panel--left{left:7%;top:295px}
+.hero-panel--right{right:7%;top:350px}
+main{max-width:var(--maxw);margin:0 auto;padding:34px 26px 64px}
+.home{display:inline-block;color:var(--accent);text-decoration:none;font-size:.9rem;margin-bottom:8px}
+.home:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:1fr 220px;gap:34px;align-items:start}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+h2{font-size:1.02rem;font-weight:850;color:#e7fbff;margin:1.8em 0 .8em;
+  text-transform:uppercase;letter-spacing:.08em}
+section:first-child h2{margin-top:0}
+.overview{background:linear-gradient(135deg,rgba(12,25,48,.84),rgba(14,36,56,.62));border:1px solid rgba(103,232,249,.36);
+  border-radius:var(--radius);padding:10px 24px 18px;box-shadow:0 0 45px rgba(34,211,238,.09),inset 3px 0 0 var(--accent)}
+.overview--muted{background:rgba(12,20,35,.72);border-color:var(--line)}
+.overview h2{color:var(--accent)}
+.overview ul{margin:0;padding-left:18px}
+.overview li{margin:6px 0;font-weight:600}
+.overview p{margin:0;color:var(--muted)}
+.card{position:relative;background:linear-gradient(135deg,rgba(11,20,38,.88),rgba(8,14,28,.72));border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:16px 18px;margin:12px 0;box-shadow:var(--shadow);backdrop-filter:blur(12px);
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.card::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--signal);opacity:.68}
+.card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:0 18px 52px rgba(0,0,0,.42),0 0 36px rgba(34,211,238,.12)}
+.card--compact{padding:11px 16px;box-shadow:none}
+.card--compact::before{top:12px;bottom:12px;background:#a5b4fc;opacity:.55}
+.card--compact .summary{font-size:.9rem;color:var(--muted)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:7px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.card-head .meta{margin-bottom:0}
+.badge{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:850;font-size:.78rem;
+  padding:1px 9px;border-radius:999px;color:#fff;min-width:30px;text-align:center}
+.s-high{background:var(--accent)}.s-mid{background:var(--signal)}.s-ok{background:var(--warm)}.s-low{background:#8f969d}
+.chip{font-size:.74rem;padding:1px 9px;border-radius:999px;border:1px solid rgba(186,230,253,.18);color:#b7c7d9;background:rgba(255,255,255,.045)}
+.chip--topic{background:rgba(96,165,250,.12);color:#d7e9ff}
+.chip--quality{background:rgba(34,242,181,.11);color:#bfffee;border-color:rgba(34,242,181,.26)}
+.chip--domain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.title{font-size:1.06rem;font-weight:760;margin:.1em 0 .35em;line-height:1.4}
+.card--compact .title{font-size:.96rem;margin-bottom:.2em}
+.title a{color:#f7fbff;text-decoration:none;background-image:linear-gradient(var(--accent),var(--accent));
+  background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .2s}
+.title a:hover{background-size:100% 2px;color:var(--accent)}
+.summary{margin:0;color:#c7d4e6}
+.reason,.qa{margin:.45em 0 0;color:var(--muted);font-size:.88rem}
+.reason strong,.qa strong{color:#e5f7ff}
+.qa{border-left:3px solid var(--warm);padding-left:10px;background:rgba(245,184,75,.08)}
+.topic-h{font-size:.82rem;font-weight:700;color:var(--muted);margin:1.4em 0 .2em;
+  text-transform:uppercase;letter-spacing:.08em}
+.history{position:sticky;top:20px;background:rgba(9,16,31,.68);border:1px solid var(--line);
+  border-radius:var(--radius);padding:6px 18px 14px;backdrop-filter:blur(12px)}
+.history h2{font-size:.82rem;color:#e7fbff;text-transform:uppercase;letter-spacing:.06em}
+.history ol{list-style:none;margin:0;padding:0}
+.history li{margin:4px 0}
+.history a{color:#c8d7eb;text-decoration:none;font-size:.9rem;font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.history a:hover{color:var(--accent)}
+.site-foot{max-width:var(--maxw);margin:0 auto;padding:24px;color:var(--muted);
+  font-size:.8rem}
+@media(max-width:900px){
+  .stage{margin:0;border-radius:0;border-left:0;border-right:0}
+  .site-head{min-height:430px}
+  .hero-panel{display:none}
+  .eyebrow{margin-top:62px}
+  .hero-title{font-size:3.4rem}
+}
+@media(max-width:520px){
+  .nav-pill{max-width:100%;overflow:auto;scrollbar-width:none}
+  .nav-pill::-webkit-scrollbar{display:none}
+  .nav-pill span{white-space:nowrap}
+  .site-head{min-height:380px;padding:22px 16px 30px}
+  .hero-title{font-size:2.7rem}
+  .hero-subtitle{font-size:.82rem}
+  main{padding:22px 16px 52px}
+  .card{padding:14px}
+  .card-head{display:block}
+  .badge{display:inline-block;margin-top:7px}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="site-head">
+    <div class="nav-pill">
+      <a class="nav-mark" href="#top">信号</a>
+      <a href="#top">本期</a>
+      <a href="#sections">板块</a>
+      <a href="#history">历史</a>
+    </div>
+    <div class="hero-panel hero-panel--left" id="sections">
+      <span>固定板块</span>
+      <p>AI 每天保留</p>
+      <p>宏观/政策 有变化才上</p>
+      <p>商业/科技 看产业变化</p>
+    </div>
+    <div class="hero-panel hero-panel--right">
+      <span>入选原则</span>
+      <p>官方与高质量媒体优先</p>
+      <p>不硬凑板块</p>
+      <p>每条只保留一句影响</p>
+    </div>
+    <div class="beam" aria-hidden="true"></div>
+    <p class="eyebrow">AI-curated Daily Brief</p>
+    <h1 class="hero-title">今日重要信号</h1>
+    <p class="hero-subtitle">今日重要信号 · 2026-12-26 · AI 筛选整理 · 高质量信源优先</p>
+  </header>
+  <main id="top">
+    <a class="home" href="../index.html">← 返回首页</a>
+    <div class="layout">
+      <div class="content"><section class="overview"><h2>今日判断</h2><ul><li>中国就美国芯片法案发出警告，称其可能引发全球经济混乱与大规模贸易战。</li><li>中央财办官员韩文秀深入解读中央经济工作会议精神，强调实施积极有为的宏观政策并强化就业优先政策。</li><li>市场传出AI芯片热潮放缓的信号，云厂商需求和英伟达信贷前景备受关注。</li></ul></section>
+<section><h2>AI｜每天保留</h2>
+<article class="card" data-band="high" data-conf="verified">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">英文产业变化补源 (Tavily)</span>
+      <span class="chip chip--topic">AI</span>
+      <span class="chip chip--quality">高可信来源</span>
+      <span class="chip chip--domain">theinformation.com</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.theinformation.com/video/973" target="_blank" rel="noopener">Is the AI Chip Boom Slowing Down? — The Information</a></h3>
+  <p class="summary">市场传出AI芯片热潮放缓的信号，云厂商需求和英伟达信贷前景备受关注。</p>
+  <p class="reason"><strong>为什么重要：</strong>直接关乎当前最核心的AI算力产业链景气度与潜在拐点。</p>
+</article>
+<article class="card" data-band="high" data-conf="verified">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">钛媒体</span>
+      <span class="chip chip--topic">AI</span>
+      <span class="chip chip--quality">高可信来源</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.tmtpost.com/8253813.html" target="_blank" rel="noopener">Edge AI Daily 早报（12月26日）</a></h3>
+  <p class="summary">谷歌、英伟达、OpenAI等密集发布AI代理与机器人新进展，中国煤电占比首次低于一半。</p>
+  <p class="reason"><strong>为什么重要：</strong>汇总了全球AI底层技术突破、巨头战略及能源结构转型等重大趋势。</p>
+</article>
+</section>
+<section><h2>宏观/政策｜有重要变化才上</h2>
+<article class="card" data-band="high" data-conf="verified">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">BBC Business</span>
+      <span class="chip chip--topic">宏观/政策</span>
+      <span class="chip chip--quality">高可信来源</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">China warns of global economic chaos over US chip law</a></h3>
+  <p class="summary">中国就美国芯片法案发出警告，称其可能引发全球经济混乱与大规模贸易战。</p>
+  <p class="reason"><strong>为什么重要：</strong>涉及大国科技博弈与全球半导体产业链规则的重大政策变化。</p>
+</article>
+<article class="card" data-band="high" data-conf="official">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">中国政策补源 (Tavily)</span>
+      <span class="chip chip--topic">宏观/政策</span>
+      <span class="chip chip--quality">官方/一手</span>
+      <span class="chip chip--domain">gov.cn</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.gov.cn/zhengce/202612/content_7089432.htm" target="_blank" rel="noopener">推动经济持续向新向优向好发展——韩文秀解读中央经济工作会议精神_政策解读_中国政府网</a></h3>
+  <p class="summary">中央财办官员韩文秀深入解读中央经济工作会议精神，强调实施积极有为的宏观政策并强化就业优先政策。</p>
+  <p class="reason"><strong>为什么重要：</strong>权威官员深度解读宏观政策走向，对把握行业规则有直接指导。</p>
+</article>
+<article class="card" data-band="high" data-conf="official">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">国家统计局 数据发布</span>
+      <span class="chip chip--topic">宏观/政策</span>
+      <span class="chip chip--quality">官方/一手</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.stats.gov.cn/sj/zxfb/202612/t20261225_1966157.html" target="_blank" rel="noopener">国家统计局关于2026年棉花产量的公告</a></h3>
+  <p class="summary">国家统计局公布2026年全国棉花播种面积和总产量增长数据。</p>
+  <p class="reason"><strong>为什么重要：</strong>官方权威发布的农业大宗商品生产数据，直接影响相关产业链预期。</p>
+</article>
+</section>
+<section><h2>商业/科技｜优先选产业变化</h2>
+<article class="card" data-band="high" data-conf="verified">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">NYT Technology</span>
+      <span class="chip chip--topic">商业/科技</span>
+      <span class="chip chip--quality">高可信来源</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.nytimes.com/2026/12/25/movies/artificial-movie-cast-character-guide.html" target="_blank" rel="noopener">‘Artificial’ Movie Cast Guide: Who Plays Sam Altman and More</a></h3>
+  <p class="summary">卢卡·瓜达尼诺执导的聚焦OpenAI崛起的新电影《Artificial》公布演员阵容，安德鲁·加菲尔德将饰演山姆·奥特曼。</p>
+  <p class="reason"><strong>为什么重要：</strong>科技巨头 OpenAI 商业化的影视化呈现，具极高关注度。</p>
+</article>
+<article class="card" data-band="high" data-conf="verified">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">商业科技补源 (Tavily)</span>
+      <span class="chip chip--topic">商业/科技</span>
+      <span class="chip chip--quality">高可信来源</span>
+      <span class="chip chip--domain">bloomberg.com</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.bloomberg.com/news/articles/2026-12-21/ai-companies-drive-record-private-placement-sales-wider-spreads" target="_blank" rel="noopener">Century-Old Private Debt Market Doubles in Three Years on AI - Bloomberg</a></h3>
+  <p class="summary">受人工智能热潮驱动，全球私有债务市场规模在三年内翻倍至2200亿美元。</p>
+  <p class="reason"><strong>为什么重要：</strong>反映了AI浪潮对金融市场结构及另类资产融资规模的深远影响。</p>
+</article>
+<article class="card" data-band="mid" data-conf="pending">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">商业科技补源 (Tavily)</span>
+      <span class="chip chip--topic">商业/科技</span>
+      <span class="chip chip--quality">普通来源</span>
+      <span class="chip chip--domain">communicationstoday.co.in</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.communicationstoday.co.in/global-tech-layoffs-top-165000-in-2026-as-firms-redirect-spending-to-ai" target="_blank" rel="noopener">Global tech layoffs top 165,000 in 2026 as firms redirect spending to AI | Communications Today</a></h3>
+  <p class="summary">2026年全球科技公司因将资金转向人工智能已累计裁员超16.5万人。</p>
+  <p class="reason"><strong>为什么重要：</strong>直观揭示了科技行业资本开支重心向AI转移引发的结构性调整。</p>
+</article>
+</section>
+<section><h2>国际/社会｜只选有长期影响的</h2>
+<article class="card" data-band="high" data-conf="pending">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">国际社会补源 (Tavily)</span>
+      <span class="chip chip--topic">国际/社会</span>
+      <span class="chip chip--quality">普通来源</span>
+      <span class="chip chip--domain">medium.com</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://medium.com/@dr.aiken.dao/el-ni%C3%B1o-in-2027-the-implications-for-global-health-food-water-and-human-security-fce496239e72" target="_blank" rel="noopener">Medium</a></h3>
+  <p class="summary">世卫组织将2026-2027年厄尔尼诺现象引发的全球健康危机响应提升至最高3级。</p>
+  <p class="reason"><strong>为什么重要：</strong>重大全球气候与公共卫生危机，对国际社会具有长期外溢影响。</p>
+</article>
+<article class="card" data-band="mid" data-conf="official">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">国际机构补源 (Tavily)</span>
+      <span class="chip chip--topic">国际/社会</span>
+      <span class="chip chip--quality">官方/一手</span>
+      <span class="chip chip--domain">cdn.who.int</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://cdn.who.int/media/docs/default-source/crs-crr/afro_perspective_elnino_webinar_dec2026-(002)-(002).pdf?sfvrsn=a6a57447_1" target="_blank" rel="noopener">El Niño 2026–2027</a></h3>
+  <p class="summary">2026至2027年厄尔尼诺现象加剧了非洲东、中、南及西部地区的严重粮食不安全与营养不良。</p>
+  <p class="reason"><strong>为什么重要：</strong>极端天气引发区域性粮食危机，属于重要的国际社会突发事件。</p>
+</article>
+</section>
+<section><h2>消费/生活｜偶尔补充，更接地气</h2>
+<article class="card" data-band="watch" data-conf="verified">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">钛媒体</span>
+      <span class="chip chip--topic">消费/生活</span>
+      <span class="chip chip--quality">高可信来源</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.tmtpost.com/8253478.html" target="_blank" rel="noopener">沃尔玛新一代门店北京首店开业；必胜汉堡一年拓展至500家；华住会与东航推出联合会员计划｜消研所周报</a></h3>
+  <p class="summary">沃尔玛北京首店开业，必胜汉堡加速扩张，华住会与东航推出联合会员计划。</p>
+  <p class="reason"><strong>为什么重要：</strong>汇总了零售、餐饮和出行领域的最新商业动态与开店信息。</p>
+</article>
+<article class="card" data-band="watch" data-conf="pending">
+  <div class="card-head">
+    <div class="meta">
+      <span class="chip chip--src">消费生活补源 (Tavily)</span>
+      <span class="chip chip--topic">消费/生活</span>
+      <span class="chip chip--quality">普通来源</span>
+      <span class="chip chip--domain">consumeraffairs.com</span>
+    </div>
+  </div>
+  <h3 class="title"><a href="https://www.consumeraffairs.com/news/is-life-really-becoming-unaffordable-heres-what-the-numbers-show-122226.html" target="_blank" rel="noopener">Is life really becoming unaffordable? Here&#x27;s what the numbers show</a></h3>
+  <p class="summary">通胀放缓并不意味着物价下降，住房和食品等日常开支继续对家庭预算造成压力。</p>
+  <p class="reason"><strong>为什么重要：</strong>反映居民生活成本上升的现实痛点，贴近普通人消费与生活。</p>
+</article>
+</section></div>
+      <aside class="history" id="history"><h2>历史简报</h2><ol><li><a href="2026-12-26.html">2026-12-26</a></li><li><a href="2026-12-25.html">2026-12-25</a></li><li><a href="2026-12-24.html">2026-12-24</a></li><li><a href="2026-12-23.html">2026-12-23</a></li><li><a href="2026-12-22.html">2026-12-22</a></li><li><a href="2026-12-21.html">2026-12-21</a></li><li><a href="2026-12-20.html">2026-12-20</a></li><li><a href="2026-12-19.html">2026-12-19</a></li><li><a href="2026-12-18.html">2026-12-18</a></li><li><a href="2026-12-17.html">2026-12-17</a></li><li><a href="2026-12-16.html">2026-12-16</a></li><li><a href="2026-12-15.html">2026-12-15</a></li><li><a href="2026-12-14.html">2026-12-14</a></li><li><a href="2026-12-13.html">2026-12-13</a></li><li><a href="2026-12-12.html">2026-12-12</a></li><li><a href="2026-12-11.html">2026-12-11</a></li><li><a href="2026-12-10.html">2026-12-10</a></li><li><a href="2026-12-09.html">2026-12-09</a></li><li><a href="2026-12-08.html">2026-12-08</a></li><li><a href="2026-12-07.html">2026-12-07</a></li><li><a href="2026-12-06.html">2026-12-06</a></li><li><a href="2026-12-05.html">2026-12-05</a></li><li><a href="2026-12-04.html">2026-12-04</a></li><li><a href="2026-12-03.html">2026-12-03</a></li><li><a href="2026-12-02.html">2026-12-02</a></li><li><a href="2026-12-01.html">2026-12-01</a></li><li><a href="2026-11-30.html">2026-11-30</a></li><li><a href="2026-11-29.html">2026-11-29</a></li><li><a href="2026-11-28.html">2026-11-28</a></li><li><a href="2026-11-27.html">2026-11-27</a></li><li><a href="2026-11-26.html">2026-11-26</a></li><li><a href="2026-11-25.html">2026-11-25</a></li><li><a href="2026-11-24.html">2026-11-24</a></li><li><a href="2026-11-23.html">2026-11-23</a></li><li><a href="2026-11-22.html">2026-11-22</a></li><li><a href="2026-11-21.html">2026-11-21</a></li><li><a href="2026-11-20.html">2026-11-20</a></li><li><a href="2026-11-19.html">2026-11-19</a></li><li><a href="2026-11-18.html">2026-11-18</a></li><li><a href="2026-11-17.html">2026-11-17</a></li><li><a href="2026-11-16.html">2026-11-16</a></li><li><a href="2026-11-15.html">2026-11-15</a></li><li><a href="2026-11-14.html">2026-11-14</a></li><li><a href="2026-11-13.html">2026-11-13</a></li><li><a href="2026-11-12.html">2026-11-12</a></li><li><a href="2026-11-11.html">2026-11-11</a></li><li><a href="2026-11-10.html">2026-11-10</a></li><li><a href="2026-11-09.html">2026-11-09</a></li><li><a href="2026-11-08.html">2026-11-08</a></li><li><a href="2026-11-07.html">2026-11-07</a></li><li><a href="2026-11-06.html">2026-11-06</a></li><li><a href="2026-11-05.html">2026-11-05</a></li><li><a href="2026-11-04.html">2026-11-04</a></li><li><a href="2026-11-03.html">2026-11-03</a></li><li><a href="2026-11-02.html">2026-11-02</a></li><li><a href="2026-11-01.html">2026-11-01</a></li><li><a href="2026-10-31.html">2026-10-31</a></li><li><a href="2026-10-30.html">2026-10-30</a></li><li><a href="2026-10-29.html">2026-10-29</a></li><li><a href="2026-10-28.html">2026-10-28</a></li></ol></aside>
+    </div>
+  </main>
+</div>
+<footer class="site-foot">由「今日重要信号」自动生成 · 信源配置见仓库 config.yaml</footer>
+</body>
+</html>
