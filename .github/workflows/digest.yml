@@ -2,7 +2,7 @@ name: Daily Signals
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # 每天 00:00 UTC = 北京时间 08:00
+    - cron: "23 23 * * *"   # 23:23 UTC = 次日北京时间 07:23
   workflow_dispatch:        # 也可在 Actions 页面手动触发
 
 permissions:
@@ -28,6 +28,7 @@ jobs:
 
       - name: Run digest
         env:
+          TZ: Asia/Shanghai
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
