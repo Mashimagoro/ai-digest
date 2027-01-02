@@ -111,12 +111,13 @@ def _prompt(group: list[dict], priorities: list[str], cfg: dict) -> str:
 
 def _prompt_item(i: int, it: dict, cfg: dict) -> str:
     source_quality = classify_source(it, cfg)
+    summary = "仅有原文标题，只概述标题明确的信息，不补充细节。" if it.get("title_only") else it.get("summary", "")[:600]
     return (
         f"条目 {i + 1}:\n标题: {it.get('title', '')}\n来源: {it.get('source', '')}\n"
         f"默认板块: {it.get('section', '')}\n"
         f"域名: {source_quality.get('source_domain', '')}\n"
         f"信源等级: {source_quality.get('source_tier_label', '')}\n"
-        f"摘要: {it.get('summary', '')[:600]}"
+        f"摘要: {summary}"
     )
 
 
@@ -330,6 +331,8 @@ def _render_item(it: dict, compact: bool = False) -> str:
     title = it.get("title", "")
     url = it.get("url", "")
     source = it.get("source", "")
+    if it.get("source_url"):
+        source = f"[{source}]({it['source_url']})"
     summary = it.get("ai_summary", "")
     reason = it.get("ai_reason", "")
     credibility = it.get("ai_credibility") or it.get("source_credibility", "")

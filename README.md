@@ -3,7 +3,7 @@
 每天自动抓取高质量 RSS + 网页新闻补源，用 Gemini 筛选成跨领域中文简报，并同步生成网页和邮件。AI 是固定板块，其它板块按当天重要性浮动。
 
 ```
-抓取 (RSS/Atom + Tavily 补源) → AI 富化 (中文摘要+五板块分类) → 生成 Markdown → 更新网页 → 发邮件
+抓取 (RSS/Atom + Tavily + AIHOT + 可选 Last30Days) → AI 富化 (中文摘要+五板块分类) → 生成 Markdown → 更新网页 → 发邮件
 ```
 
 ## 5 分钟上手
@@ -39,6 +39,13 @@ python main.py
 - **改板块排版**：调 `digest.sections`。
 - **过滤/筛选方向**：调 `filters` 和 `ai.priorities`。
 - **改频率**：编辑 `.github/workflows/digest.yml` 里的 `cron`。
+
+### AI 补充线索
+
+- `aihot.enabled` 开启时，每次日报向 [AIHOT v1](https://aihot.news/agent?tab=api) 发一次压缩请求。精选接口只支持 24 小时或 7 天，取 7 天首屏 12 条，再按本源上限和全局时间窗筛选。单次失败跳过，不并发重试。日常运行无需订阅 08:00 才出刊的日报。
+- 仅用于个人非商业阅读。标题链接指向原文，来源链接指向 AIHOT 条目。只以原题作线索，跳过缺原题和 X 帖子，保留原始出处，不搬运 AIHOT 的译题、摘要、评分、全文或榜单。按[公开使用规则](https://aihot.news/terms)处理更正和撤回。商业交付、公开镜像或批量再分发须先取得书面授权。
+- `last30days.enabled` 默认关闭。只在已有许可且可公开引用的 [Last30Days 普通研究 agent JSON 1.x](https://github.com/mvanhorn/last30days-skill/blob/main/docs/reference/json-export.md) 时启用。将环境变量 `LAST30DAYS_EXPORT` 指向仓库外的本地文件。只读 hn、hackernews、arxiv、github、techmeme、web、devto 的标题、原始链接、来源和发布时间。仅有日期时按 UTC 日初处理。跳过无日期、私有语料和不支持的导出格式。不会运行 Skill 或调用计费接口，云端任务不会读取本机文件。
+- 两项都沿用原文 URL 去重、信源评级和板块限量，每源最多 4 个候选。简报会生成公开网页，启用前请确认用途和上游权利。要停止采集，将相应的 `enabled` 设为 `false`。
 
 ## 当前板块
 

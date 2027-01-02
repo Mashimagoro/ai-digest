@@ -30,6 +30,9 @@ def _card(it: dict, compact: bool = False) -> str:
     title = html.escape(it.get("title", ""))
     url = html.escape(it.get("url", ""), quote=True)
     source = html.escape(it.get("source", ""))
+    if it.get("source_url"):
+        source_url = html.escape(it["source_url"], quote=True)
+        source = f'<a href="{source_url}" target="_blank" rel="noopener">{source}</a>'
     domain = html.escape(it.get("source_domain", ""))
     tier = html.escape(it.get("source_tier_label", ""))
     credibility = html.escape(it.get("ai_credibility") or it.get("source_credibility", ""))
