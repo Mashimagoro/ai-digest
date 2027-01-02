@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -134,9 +135,21 @@ def main() -> None:
 
     raw = collect(cfg)
 
+    # RSS 的 GUID 可能不同于补源的原文 URL。保留旧 ID，只用指纹补记链接，
+    # 避免将原本不在公开 seen 文件中的 RSS 查询参数写入仓库。
+    url_keys = {}
+    if any(cfg.get(name, {}).get("enabled") for name in ("aihot", "last30days")):
+        url_keys = {it["url"]: "url:" + hashlib.sha256(it["url"].encode()).hexdigest() for it in raw}
+        for it in raw:
+            if it["id"] != it["url"] and it["id"] in seen:
+                seen[url_keys[it["url"]]] = None
+
     fresh: list[dict] = []
     for it in raw:
-        if not force_reprocess and it["id"] in seen:
+        url = it["url"]
+        if not force_reprocess and (
+            it["id"] in seen or (url_keys and (url in seen or url_keys[url] in seen))
+        ):
             continue
         dt = it.get("_published_dt")
         if dt and dt < cutoff and not it.get("_skip_window"):
@@ -155,11 +168,14 @@ def main() -> None:
 
     print(f"新条目: {len(deduped)} 条（过滤前 {len(raw)}）")
 
+    # 统一记录本轮抓到的全部 ID，仍在处理成功后才写盘。
+    for it in raw:
+        seen[it["id"]] = None
+        if url_keys and it["id"] != it["url"]:
+            seen[url_keys[it["url"]]] = None
+
     if not deduped:
         print("没有新内容，跳过发信。")
-        # 仍然记录本次抓到的所有 id，避免历史条目某天突然进窗
-        for it in raw:
-            seen[it["id"]] = None
         save_seen(seen)
         return
 
@@ -167,7 +183,8 @@ def main() -> None:
         enriched = digest_mod.analyse(deduped, cfg)
         enriched = digest_mod.dedupe_stories(enriched, cfg)
         enriched = digest_mod.dedupe_similar(enriched)
-        intro = digest_mod.overview(enriched, cfg)
+        included = [it for section in digest_mod.sectionize(enriched, cfg) for it in section["items"]]
+        intro = digest_mod.overview(included, cfg)
     else:
         print("[AI] 未设置 GEMINI_API_KEY，跳过富化，直接列原始条目")
         enriched = [
@@ -206,8 +223,6 @@ def main() -> None:
     else:
         print("[mail] 未设置 SMTP_USER，仅生成本地简报，不发信。")
 
-    for it in raw:
-        seen[it["id"]] = None
     save_seen(seen)
     print("完成。")
 

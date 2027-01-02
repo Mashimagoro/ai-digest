@@ -182,3 +182,91 @@ def test_two_sources_through_ai_and_renderers(get, tmp_path, monkeypatch):
         assert "模型发布" in html and "评测研究" in html
     for text in (prompt, md, page):
         assert "平台" not in text and "private" not in text
+
+
+def test_config_skips_last30days_even_with_path(monkeypatch, get):
+    cfg = main.load_config()
+    monkeypatch.setenv("LAST30DAYS_EXPORT", "unused.json")
+    reader = Mock()
+    monkeypatch.setattr(discovery, "load_last30days", reader)
+    assert cfg["last30days"]["enabled"] is False
+    assert main.collect({"last30days": cfg["last30days"]}) == []
+    reader.assert_not_called()
+    get.assert_not_called()
+
+
+@pytest.mark.parametrize("status", [302, 307])
+def test_aihot_does_not_follow_redirects(get, status):
+    get.return_value.status_code = status
+    assert discovery.fetch_aihot() == []
+    assert get.call_args.kwargs["allow_redirects"] is False
+
+
+@pytest.mark.parametrize("rss_first", [True, False])
+def test_staggered_guid_and_url(monkeypatch, tmp_path, get, rss_first):
+    rss = {"url": URL, "id": "feed:1", "source": "RSS", "title": "Article", "section": "AI"}
+    cfg = {"rss": [{"name": "RSS", "url": URL}], "aihot": {"enabled": True}}
+    monkeypatch.setattr(main, "load_config", lambda: cfg)
+    monkeypatch.setattr(main, "ROOT", tmp_path)
+    monkeypatch.setattr(main, "SEEN_PATH", tmp_path / "seen.json")
+    for key in ("SMTP_USER", "GEMINI_API_KEY", "FORCE_REPROCESS"):
+        monkeypatch.delenv(key, raising=False)
+    site = Mock()
+    monkeypatch.setattr(main.site_builder, "build", site)
+    feed = Mock(return_value=[rss] if rss_first else [])
+    monkeypatch.setattr(main, "fetch_feed", feed)
+    response = get.return_value.json.return_value
+    response["items"] = [] if rss_first else [selected()]
+    main.main()
+    site.assert_called_once()
+    if rss_first:
+        assert URL not in main.load_seen()
+    feed.return_value = [] if rss_first else [rss]
+    response["items"] = [selected()] if rss_first else []
+    main.main()
+    site.assert_called_once()
+    assert {"feed:1", URL} <= main.load_seen().keys()
+    monkeypatch.setenv("FORCE_REPROCESS", "1")
+    main.main()
+    assert site.call_count == 2
+
+
+def test_existing_rss_guid_blocks_new_discovery_link(monkeypatch, tmp_path, get):
+    cfg = {"rss": [{"name": "RSS", "url": URL}], "aihot": {"enabled": True}}
+    monkeypatch.setattr(main, "load_config", lambda: cfg)
+    monkeypatch.setattr(main, "SEEN_PATH", tmp_path / "seen.json")
+    monkeypatch.setattr(main, "ROOT", tmp_path)
+    monkeypatch.setattr(main, "fetch_feed", lambda *_: [{"id": "feed:1", "url": URL, "title": "Article"}])
+    for key in ("SMTP_USER", "GEMINI_API_KEY", "FORCE_REPROCESS"):
+        monkeypatch.delenv(key, raising=False)
+    site = Mock()
+    monkeypatch.setattr(main.site_builder, "build", site)
+    main.save_seen({"feed:1": None})
+    main.main()
+    site.assert_not_called()
+    assert URL in main.load_seen()
+
+
+def test_overview_excludes_unpublished_leads(monkeypatch, tmp_path, get):
+    cfg = main.load_config()
+    cfg.update(rss=[], youtube=[], tavily={})
+    monkeypatch.setattr(main, "load_config", lambda: cfg)
+    monkeypatch.setattr(main, "ROOT", tmp_path)
+    monkeypatch.setattr(main, "SEEN_PATH", tmp_path / "seen.json")
+    monkeypatch.setattr(main.site_builder, "DOCS", tmp_path / "docs")
+    monkeypatch.setattr(main.site_builder, "DIGEST_DIR", tmp_path / "docs/digests")
+    monkeypatch.setenv("GEMINI_API_KEY", "mock")
+    monkeypatch.delenv("SMTP_USER", raising=False)
+    item, = discovery.fetch_aihot()
+    leads = [
+        {"url": URL + "/a", "title": "Robot control", "ai_score": 89, "ai_summary": "控制系统"},
+        {"url": URL + "/b", "title": "Chip production", "ai_score": 88, "ai_summary": "芯片生产"},
+        {**item, "ai_score": 80, "ai_summary": "未入选线索"},
+    ]
+    monkeypatch.setattr(main.digest_mod, "analyse", lambda *_: [dict(i, ai_topic="AI") for i in leads])
+    monkeypatch.setattr(main.digest_mod, "generate", Mock(return_value={"groups": []}))
+    main.main()
+    md = next((tmp_path / "state/digests").glob("*.md")).read_text()
+    for text in (md, (tmp_path / "docs/index.html").read_text()):
+        assert "今日判断" in text and "控制系统" in text and "芯片生产" in text
+        assert "未入选线索" not in text and PERMALINK not in text

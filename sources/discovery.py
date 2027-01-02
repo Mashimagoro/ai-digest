@@ -52,11 +52,12 @@ def fetch_aihot() -> list[dict]:
             "https://aihot.news/api/v1/items",
             params={"mode": "selected", "window": "7d", "limit": 12},
             headers={"User-Agent": "ai-digest/1.0", "Accept-Encoding": "gzip"},
+            allow_redirects=False,
             timeout=15,
         )
-        if response.status_code == 304:
-            return []
         response.raise_for_status()
+        if response.status_code != 200:
+            return []
         data = response.json()
     except requests.RequestException as exc:
         print(f"  [AIHOT] FAILED: {exc}")
