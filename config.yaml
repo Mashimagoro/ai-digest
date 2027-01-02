@@ -161,6 +161,18 @@ rss:
     section: "消费/生活"
     max_items: 5
 
+# ---- 文章线索：仅用于个人非商业阅读，沿用全局时间窗和原文去重 ----
+aihot:
+  enabled: true
+  section: "AI"
+  max_items: 4
+
+# 仅导入已核准公开使用的本地导出，另需指定 LAST30DAYS_EXPORT。
+last30days:
+  enabled: false
+  section: "AI"
+  max_items: 4
+
 # ---- Tavily 网页新闻搜索（补固定 RSS 之外的大新闻；需要 TAVILY_API_KEY） ----
 tavily:
   enabled: true

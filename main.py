@@ -19,7 +19,7 @@ from ai import digest as digest_mod
 from ai.quality import apply_quality_gate
 from deliver import email as mailer
 from deliver import site as site_builder
-from sources import tavily
+from sources import discovery, tavily
 from sources.feeds import fetch_feed, youtube_feed_url
 
 ROOT = Path(__file__).parent
@@ -70,6 +70,13 @@ def collect(cfg: dict) -> list[dict]:
             people=tv.get("people", []),
             people_max_results=tv.get("people_max_results", 3),
         )
+    # 原有来源优先，同一原文的补充线索由后续 URL 去重丢弃。
+    for name, fetch in (("aihot", discovery.fetch_aihot), ("last30days", discovery.load_last30days)):
+        spec = cfg.get(name, {})
+        if spec.get("enabled"):
+            fetched = prepare_source_items(fetch(), spec)
+            print(f"[{name}] {len(fetched)} 条")
+            items += fetched
     return items
 
 
